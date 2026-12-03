@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sergii Drogobetskyi</title>
+<meta name="description" content="Application developer in Stockholm: backend, cloud platforms, healthcare IT, FHIR, knowledge graphs, LLM fine-tuning and AI agents.">
+<link rel="canonical" href="https://sdragoff.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://sdragoff.github.io/">
+<meta property="og:title" content="Sergii Drogobetskyi · Application Developer">
+<meta property="og:description" content="Healthcare IT, FHIR, knowledge graphs and AI agents. Four demo videos of my projects, from a patient's digital twin to a generated FHIR server.">
+<meta property="og:image" content="https://sdragoff.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23E9B824'/%3E%3Cpath d='M2 16a14 14 0 0 0 28 0z' fill='%23245C96'/%3E%3C/svg%3E">
+<!-- Visitor statistics: paste your analytics snippet here (see README.md). -->
+<!-- ANALYTICS -->
+<!-- /ANALYTICS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one calm reading column (max ~46rem) on a full-page wash that runs from soft yellow at the top to pale blue at the bottom. */
+:root{
+  --ink:#1A2433;          /* text, slightly blue-biased */
+  --ink-2:#4A5568;        /* secondary text */
+  --ink-3:#7A8496;        /* captions */
+  --line:#E3E7EE;         /* hairlines */
+  --paper:#FFFFFF;        /* surfaces */
+  --blue:#245C96;         /* accent: links, focus */
+  --blue-soft:#E6EEF8;
+  --yellow:#E9B824;       /* accent: status, highlights */
+  --yellow-soft:#FDF3CC;
+  --wash-top:#FBEFB8;
+  --wash-bottom:#CBDDF1;
+  --f-display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --s-xs:.8125rem; --s-sm:.9375rem; --s-md:1.0625rem; --s-lg:1.375rem; --s-xl:2rem; --s-xxl:clamp(2.5rem,6vw,3.75rem);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{
+  margin:0;color:var(--ink);font-family:var(--f-body);font-size:var(--s-md);line-height:1.6;
+  background:linear-gradient(180deg,var(--wash-top) 0%,#FFF9E3 14%,#FFFFFF 32%,#FFFFFF 66%,#EEF4FB 84%,var(--wash-bottom) 100%);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:48rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:var(--s-xl);font-weight:600;line-height:1.15}
+h3{font-size:var(--s-lg);font-weight:600;line-height:1.25}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:var(--s-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+
+/* nav */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.5rem}
+.mark{font-family:var(--f-display);font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.mark i{width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,var(--yellow) 0 50%,var(--blue) 50% 100%);display:block}
+.top nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.top nav a{color:var(--ink-2);text-decoration:none;font-size:var(--s-sm)}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav{display:none}}
+
+/* hero */
+.hero{padding-block:3.5rem 4rem;display:grid;gap:1.75rem}
+.hero h1{font-size:var(--s-xxl);font-weight:700;line-height:1.02;letter-spacing:-.025em}
+.lead{font-size:clamp(1.15rem,2.2vw,1.35rem);line-height:1.5;color:var(--ink-2);max-width:36rem}
+.lead strong{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border-radius:999px;font-weight:600;font-size:var(--s-sm);text-decoration:none;border:1px solid var(--ink);transition:transform .15s ease,background .15s ease}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost:hover{background:var(--paper)}
+
+/* representation switcher */
+.repr{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(26,36,51,.03),0 10px 30px -18px rgba(36,92,150,.25)}
+.repr-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem .75rem .6rem 1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.repr-bar span{font-size:var(--s-xs);color:var(--ink-3)}
+.seg{display:inline-flex;background:#F3F5F8;border-radius:999px;padding:3px}
+.seg button{font:500 var(--s-xs)/1 var(--f-mono);border:0;background:transparent;color:var(--ink-2);padding:.45rem .8rem;border-radius:999px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(26,36,51,.12)}
+.repr-body{padding:1.1rem 1.25rem 1.25rem;min-height:12.5rem}
+.repr-body p{color:var(--ink-2)}
+.repr-body pre{margin:0;font:400 .82rem/1.65 var(--f-mono);color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.k{color:var(--blue)} .s{color:#8A6400} .c{color:var(--ink-3)}
+
+/* sections */
+section.block{padding-block:3.5rem;border-top:1px solid var(--line);display:grid;gap:2rem}
+.head{display:grid;gap:.5rem}
+.head p{color:var(--ink-2);max-width:36rem}
+
+/* now */
+.now{display:grid;gap:0}
+.now-item{display:grid;grid-template-columns:7.5rem 1fr;gap:1.25rem;padding-block:1.1rem;border-bottom:1px solid var(--line)}
+.now-item:last-child{border-bottom:0}
+.now-item div{min-width:0}
+.now-item h3{font-size:1.1rem;margin-bottom:.25rem}
+.now-item p{color:var(--ink-2);font-size:var(--s-sm)}
+.pill{justify-self:start;align-self:start;font:500 .72rem/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:.4rem .6rem;border-radius:999px;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.y{background:var(--yellow-soft);color:#7A5A00}
+.pill.b{background:var(--blue-soft);color:var(--blue)}
+.pill.g{background:#E5F3EA;color:#22663D}
+.pill.live::before{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (max-width:520px){.now-item{grid-template-columns:1fr;gap:.5rem}}
+
+/* projects */
+.project{display:grid;gap:1.1rem;padding-block:.5rem 1.5rem;transition:opacity .25s ease}
+.project + .project{border-top:1px dashed var(--line);padding-top:2rem}
+.project > p{color:var(--ink-2)}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font:400 .75rem/1 var(--f-mono);color:var(--ink-2);background:#F3F5F8;padding:.38rem .55rem;border-radius:6px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.video{display:grid;gap:.6rem;text-decoration:none;color:var(--ink);min-width:0}
+.poster{position:relative;aspect-ratio:16/9;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.poster svg{width:100%;height:100%;display:block}
+.play{position:absolute;right:.75rem;bottom:.75rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .2s ease,background .2s ease}
+.play svg{width:.85rem;height:.85rem;margin-left:2px}
+.video:hover .play{transform:scale(1.08);background:var(--blue)}
+.video strong{font-weight:600;line-height:1.35;font-size:var(--s-sm)}
+.video span{font-size:var(--s-xs);color:var(--ink-3)}
+.video:hover strong{color:var(--blue)}
+.dim{opacity:.28}
+
+/* skills */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.filters button{font:500 var(--s-sm)/1 var(--f-body);padding:.55rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer;transition:all .15s ease}
+.filters button:hover{border-color:var(--ink-3);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem 2rem}
+.skillgroup{display:grid;gap:.6rem;align-content:start;transition:opacity .25s ease}
+.skillgroup h3{font-size:.95rem;font-family:var(--f-body);font-weight:600;color:var(--ink)}
+.skillgroup ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
+.skillgroup li{font-size:var(--s-sm);padding:.3rem .6rem;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--ink-2)}
+.hint{font-size:var(--s-xs);color:var(--ink-3)}
+
+/* experience */
+.xp{display:grid}
+.xp details{border-bottom:1px solid var(--line)}
+.xp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:7.5rem 1fr auto;gap:1.25rem;align-items:baseline;padding-block:1rem}
+.xp summary::-webkit-details-marker{display:none}
+.xp summary .yr{font:400 var(--s-xs)/1.4 var(--f-mono);color:var(--ink-3);font-variant-numeric:tabular-nums}
+.xp summary b{font-family:var(--f-display);font-weight:600;font-size:1.05rem;display:block}
+.xp summary em{font-style:normal;color:var(--ink-2);font-size:var(--s-sm)}
+.xp summary .chev{width:1.5rem;height:1.5rem;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-3);transition:transform .2s ease}
+.xp details[open] .chev{transform:rotate(45deg);color:var(--ink)}
+.xp .body{padding:0 0 1.25rem 8.75rem;color:var(--ink-2);font-size:var(--s-sm);display:grid;gap:.5rem}
+.xp .body ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+@media (max-width:560px){.xp summary{grid-template-columns:1fr auto}.xp summary .yr{grid-column:1/-1;margin-bottom:-.6rem}.xp .body{padding-left:0}}
+
+/* interests */
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.interest{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;display:grid;gap:.4rem;align-content:start}
+.interest h3{font-size:1rem}
+.interest p{font-size:var(--s-sm);color:var(--ink-2)}
+.interest .eyebrow{font-size:.7rem}
+
+/* contact */
+.contact{padding-block:4rem 5rem;border-top:1px solid rgba(36,92,150,.15);display:grid;gap:1.25rem}
+.contact h2{font-size:clamp(1.75rem,4vw,2.5rem)}
+.contact-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.copy{font:500 var(--s-sm)/1 var(--f-body);display:inline-flex;align-items:center;gap:.6rem;padding:.65rem .5rem .65rem 1rem;border-radius:999px;border:1px solid rgba(26,36,51,.2);background:rgba(255,255,255,.7)}
+.copy code{font-family:var(--f-mono);font-size:.85rem;user-select:all}
+.copy button{font:600 var(--s-xs)/1 var(--f-body);border:0;background:var(--ink);color:#fff;padding:.45rem .7rem;border-radius:999px;cursor:pointer}
+.foot{font-size:var(--s-xs);color:var(--ink-2)}
+
+/* video buttons + player */
+button.video{background:none;border:0;padding:0;text-align:left;font:inherit;cursor:pointer}
+.video .meta{display:flex;gap:.6rem;font-size:var(--s-xs);color:var(--ink-3);font-family:var(--f-mono)}
+.video .meta b{font-weight:500;color:var(--blue)}
+.series{font-size:var(--s-sm);color:var(--ink-2);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem}
+dialog.player{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);width:auto;color:#fff}
+dialog.player::backdrop{background:rgba(16,24,36,.82);backdrop-filter:blur(4px)}
+.player-box{display:grid;gap:.75rem}
+.player-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.player-head p{font:500 var(--s-xs)/1.4 var(--f-mono);color:rgba(255,255,255,.65);letter-spacing:.04em;text-transform:uppercase}
+.player-head h3{font-size:1.15rem;color:#fff;margin-top:.2rem}
+.player-close{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.player-close:hover{background:rgba(255,255,255,.12)}
+.player video{display:block;max-width:100%;max-height:calc(100vh - 11rem);width:auto;height:auto;margin:0 auto;border-radius:10px;background:#000}
+.player-foot{font-size:var(--s-xs);color:rgba(255,255,255,.7)}
+.player-foot a{color:#fff}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top"><i aria-hidden="true"></i>Sergii Drogobetskyi</a>
+    <nav aria-label="Sections">
+      <a href="#now">Now</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Stockholm · Application developer · 15+ years</p>
+      <h1>Sergii<br>Drogobetskyi</h1>
+      <p class="lead">I build applications end to end, from APIs and cloud platforms to data pipelines and AI models, mostly for <strong>healthcare</strong>. Most recently I was Principal Application Developer at Oracle Health. Next, I want to bring <strong>knowledge graphs, LLM fine-tuning and AI agents</strong> to healthcare IT and fintech.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Watch the demos</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/sergii-drogobetskyi-9747909/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+
+      <div class="repr" aria-label="About me">
+        <div class="repr-bar">
+          <span>About me</span>
+          <div class="seg" role="tablist" aria-label="Format">
+            <button role="tab" aria-selected="true" data-r="text" id="r-text">Plain</button>
+            <button role="tab" aria-selected="false" data-r="rdf" id="r-rdf">RDF</button>
+            <button role="tab" aria-selected="false" data-r="fhir" id="r-fhir">FHIR</button>
+          </div>
+        </div>
+        <div class="repr-body" id="repr-body" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="block" id="now">
+      <div class="head">
+        <p class="eyebrow">Now</p>
+        <h2>What I'm working on</h2>
+      </div>
+      <div class="now">
+        <div class="now-item">
+          <span class="pill g live">Open</span>
+          <div><h3>Looking for my next role</h3><p>Healthcare IT or fintech. Java/Python backend, platform, or applied AI.</p></div>
+        </div>
+        <div class="now-item">
+          <span class="pill y live">Building</span>
+          <div><h3>Healthcare AI agents</h3><p>Fine-tuning LLMs with PyTorch (SFT, LoRA/QLoRA) on synthetic FHIR datasets. The first agent reviews patient allergies by calling the generated FHIR services as tools.</p></div>
+        </div>
+        <div class="now-item">
+          <span class="pill b">Demo ready</span>
+          <div><h3>Neuro-symbolic patient digital twin</h3><p>FHIR data, an RDF knowledge graph, clinical rules and a multitask neural network that predicts personal risk. Three videos below.</p></div>
+        </div>
+        <div class="now-item">
+          <span class="pill b">Demo ready</span>
+          <div><h3>FHIR server generator</h3><p>Reads the HL7 FHIR specification and generates a running Helidon server, a Java client, JPA entities and Liquibase migrations.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="projects">
+      <div class="head">
+        <p class="eyebrow">Projects &amp; demos</p>
+        <h2>Personal projects, on video</h2>
+        <p>Each project runs end to end. The videos show the real code and the real output, with English subtitles.</p>
+      </div>
+      <p class="series">The four videos are one series. Parts 1 to 3 show the finished product from the patient's, the doctor's and the admin's side. Part 4 shows the engineering underneath.</p>
+
+      <article class="project" data-d="healthcare graphs ai">
+        <h3>Neuro-symbolic patient digital twin</h3>
+        <p>Published research describes risk for a whole population. This project turns it into a number for one patient. It builds on published clinical research on bioprosthetic aortic valves. Patient FHIR data becomes an RDF knowledge graph, clinical rules run over it, and a multitask neural network predicts personal risk: a second operation, a heart-failure hospital stay, and death. The twin updates every time new data arrives.</p>
+        <div class="tags"><span class="tag">FHIR</span><span class="tag">Apache Jena</span><span class="tag">RDF / SPARQL</span><span class="tag">Clinical rules</span><span class="tag">PyTorch</span><span class="tag">Competing risk</span></div>
+        <div class="videos">
+          <button class="video" type="button" data-v="patient" id="v-patient">
+            <div class="poster" data-poster="twin"></div>
+            <span class="meta"><b>Part 1</b>11 min</span>
+            <strong>From FHIR Data to Personal Risk: A Neuro-Symbolic Digital Twin</strong>
+          </button>
+          <button class="video" type="button" data-v="doctor" id="v-doctor">
+            <div class="poster" data-poster="doctor"></div>
+            <span class="meta"><b>Part 2</b>12 min</span>
+            <strong>A Doctor's View of the Patient's Digital Twin</strong>
+          </button>
+          <button class="video" type="button" data-v="admin" id="v-admin">
+            <div class="poster" data-poster="pipeline"></div>
+            <span class="meta"><b>Part 3</b>11 min</span>
+            <strong>Training, Validating, and Deploying the Digital Twin: The Admin Pipeline</strong>
+          </button>
+        </div>
+      </article>
+
+      <article class="project" data-d="healthcare backend">
+        <h3>FHIR server generator</h3>
+        <p>Downloads the HL7 FHIR specification and generates a production-ready server from it: a resource library, a lightweight Oracle Helidon service, and a Java client built from the service's OpenAPI spec, with JPA entities and Liquibase migrations. Switching between R4, R4B and R5 is a config change, not a rewrite.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Helidon</span><span class="tag">OpenAPI</span><span class="tag">JPA</span><span class="tag">Liquibase</span><span class="tag">Code generation</span></div>
+        <div class="videos">
+          <button class="video" type="button" data-v="fhir" id="v-fhir">
+            <div class="poster" data-poster="gen"></div>
+            <span class="meta"><b>Part 4</b>20 min</span>
+            <strong>From FHIR Spec to Running Server: Live Code Generation</strong>
+          </button>
+        </div>
+      </article>
+
+      <article class="project" data-d="healthcare ai">
+        <h3>Healthcare AI agents</h3>
+        <p>LLMs fine-tuned with PyTorch on synthetic FHIR datasets. The agents use tool calling to query the services from the FHIR server generator, starting with allergy review. Demo coming soon.</p>
+        <div class="tags"><span class="tag">PyTorch</span><span class="tag">SFT</span><span class="tag">LoRA / QLoRA</span><span class="tag">Tool calling</span><span class="tag">Synthetic data</span></div>
+      </article>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="head">
+        <p class="eyebrow">Skills</p>
+        <h2>What I work with</h2>
+        <p class="hint">Pick an area to highlight the related skills and projects.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter by area">
+        <button aria-pressed="true" data-f="all" id="f-all">Everything</button>
+        <button aria-pressed="false" data-f="backend" id="f-backend">Backend</button>
+        <button aria-pressed="false" data-f="healthcare" id="f-healthcare">Healthcare</button>
+        <button aria-pressed="false" data-f="fintech" id="f-fintech">Fintech</button>
+        <button aria-pressed="false" data-f="security" id="f-security">Security</button>
+        <button aria-pressed="false" data-f="graphs" id="f-graphs">Knowledge graphs</button>
+        <button aria-pressed="false" data-f="ai" id="f-ai">AI &amp; analytics</button>
+      </div>
+      <div class="skillgrid">
+        <div class="skillgroup" data-d="backend fintech healthcare"><h3>Backend</h3><ul><li>Java</li><li>Spring / Spring Boot</li><li>Oracle Helidon</li><li>REST APIs</li><li>Microservices</li><li>JPA / Hibernate</li><li>PostgreSQL</li><li>Liquibase</li></ul></div>
+        <div class="skillgroup" data-d="backend"><h3>Cloud &amp; delivery</h3><ul><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>OCI</li><li>Jenkins CI/CD</li></ul></div>
+        <div class="skillgroup" data-d="healthcare"><h3>Healthcare interoperability</h3><ul><li>FHIR R4 / R4B / R5</li><li>HL7</li><li>Clinical data integration</li></ul></div>
+        <div class="skillgroup" data-d="fintech backend"><h3>Fintech</h3><ul><li>Transaction processing</li><li>Message queues</li><li>Retry of failed transactions</li><li>RabbitMQ / ActiveMQ</li></ul></div>
+        <div class="skillgroup" data-d="security fintech healthcare"><h3>Security</h3><ul><li>OAuth 2.0</li><li>OpenID Connect</li><li>Keycloak</li><li>Signed JWT</li></ul></div>
+        <div class="skillgroup" data-d="graphs ai"><h3>Knowledge graphs</h3><ul><li>Apache Jena</li><li>RDF</li><li>SPARQL</li><li>Ontologies</li><li>Rule-based reasoning</li></ul></div>
+        <div class="skillgroup" data-d="ai fintech healthcare"><h3>AI &amp; analytics</h3><ul><li>Python</li><li>PyTorch</li><li>SFT, LoRA / QLoRA</li><li>AI agents, tool calling</li><li>Predictive modelling</li><li>Survival &amp; competing risk</li></ul></div>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <div class="head">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="xp">
+        <details open>
+          <summary><span class="yr">2021 – now</span><span><b>Principal Application Developer</b><em>Oracle Health</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><ul>
+            <li>Java and OCI control-plane services that manage the lifecycle of Oracle Health application environments: REST APIs, asynchronous workflows, persistent resource models, Kubernetes deployment.</li>
+            <li>Automated migration and refresh of Millennium environments in OCI. These used to take long manual procedures across several operational teams.</li>
+            <li>FHIR server implementation in Java (REST API, JDBI).</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="yr">2020 – 2021</span><span><b>Senior Software Engineer</b><em>Sigma Software · Mercato</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><p>Built and maintained backend Java components for the Mercato grocery marketplace.</p></div>
+        </details>
+        <details>
+          <summary><span class="yr">2020</span><span><b>Technical lead</b><em>Sigma Software · Ericsson</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><p>Led the migration of a J2EE monolith to microservices and set up Jenkins CI/CD pipelines from scratch.</p></div>
+        </details>
+        <details>
+          <summary><span class="yr">2018 – 2020</span><span><b>Senior Software Engineer</b><em>Sigma Software · Ericsson Wallet Platform</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><p>Financial features on a mobile wallet platform: high-volume transaction processing through queues, failed transactions stored and retried, secure transaction handling.</p></div>
+        </details>
+        <details>
+          <summary><span class="yr">2016 – 2017</span><span><b>Senior Software Engineer</b><em>Sigma Software · IST</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><p>Spring-based services and integrations for school administration platforms.</p></div>
+        </details>
+        <details>
+          <summary><span class="yr">2010 – 2014</span><span><b>Software Engineer</b><em>Sigma Software · several projects</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><ul>
+            <li>Spring backend for the Ringorang microlearning platform.</li>
+            <li>IBM Maximo support: WebSphere, DB2 and Oracle, Selenium test automation.</li>
+            <li>Mobile ad delivery for Android and BlackBerry, an augmented-reality checkers game, Facebook games in ASP.NET MVC.</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="yr">1996 – 2004</span><span><b>MSc, Theoretical Physics</b><em>Odesa I.I. Mechnikov National University</em></span><span class="chev" aria-hidden="true">+</span></summary>
+          <div class="body"><p>Diploma on electronic structure and conductivity of atomic wires with impurities. Postgraduate research on the electronic spectrum of spatially restricted many-particle Fermi systems.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="block" id="interests">
+      <div class="head">
+        <p class="eyebrow">Interests</p>
+        <h2>What keeps me curious</h2>
+      </div>
+      <div class="interests">
+        <div class="interest"><p class="eyebrow">AI</p><h3>Neuro-symbolic AI</h3><p>Combining rules and ontologies with neural networks, so predictions can be explained.</p></div>
+        <div class="interest"><p class="eyebrow">Domain</p><h3>Healthcare meets fintech</h3><p>Both need correct data, strict security and systems that never lose a transaction or a record.</p></div>
+        <div class="interest"><p class="eyebrow">Roots</p><h3>Physics</h3><p>My background is theoretical physics. I still approach software as modelling a system.</p></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk about healthcare IT, fintech or AI agents.</h2>
+      <div class="contact-row">
+        <a class="btn primary" href="https://www.linkedin.com/in/sergii-drogobetskyi-9747909/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+        <span class="copy"><code id="email">sdragoff@gmail.com</code><button type="button" id="copy-btn">Copy</button></span>
+      </div>
+      <p class="foot">Stockholm, Sweden</p>
+    </section>
+  </main>
+</div>
+
+<dialog class="player" id="player" aria-labelledby="player-title">
+  <div class="player-box">
+    <div class="player-head">
+      <div><p id="player-part"></p><h3 id="player-title"></h3></div>
+      <button class="player-close" type="button" id="player-close" aria-label="Close video">&times;</button>
+    </div>
+    <video id="player-video" controls playsinline preload="metadata"></video>
+    <p class="player-foot">Subtitles are on. Turn them off from the player's menu. Also on <a id="player-yt" href="#" target="_blank" rel="noopener">YouTube ↗</a></p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* About-me switcher */
+  var R = {
+    text:'<p>Application developer in Stockholm with 15+ years of experience, the last 5 in healthcare IT. I work across the whole system: Java and Python services, cloud platforms, data pipelines and machine learning, and I am happiest where clean APIs meet hard data problems. My side projects connect FHIR, knowledge graphs and fine-tuned LLMs.</p>',
+    rdf:'<pre><span class="k">@prefix</span> : &lt;https://example.org/people#&gt; .\n\n:sergii <span class="k">a</span> :ApplicationDeveloper ;\n  :basedIn       :Stockholm ;\n  :yearsOfWork   <span class="s">15</span> ;\n  :buildsWith    :Java, :Python, :Kubernetes ;\n  :knows         :FHIR, :SPARQL, :PyTorch ;\n  :interestedIn  :HealthcareIT, :Fintech .</pre>',
+    fhir:'<pre>{\n  <span class="k">"resourceType"</span>: <span class="s">"Practitioner"</span>,\n  <span class="k">"name"</span>: [{ <span class="k">"text"</span>: <span class="s">"Sergii Drogobetskyi"</span> }],\n  <span class="k">"address"</span>: [{ <span class="k">"city"</span>: <span class="s">"Stockholm"</span>, <span class="k">"country"</span>: <span class="s">"SE"</span> }],\n  <span class="k">"qualification"</span>: [\n    { <span class="k">"code"</span>: { <span class="k">"text"</span>: <span class="s">"MSc Theoretical Physics"</span> } },\n    { <span class="k">"code"</span>: { <span class="k">"text"</span>: <span class="s">"Principal Application Developer"</span> } }\n  ]\n}</pre>'
+  };
+  var body = document.getElementById('repr-body');
+  var tabs = document.querySelectorAll('.seg button');
+  function show(k){
+    body.innerHTML = R[k];
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.r===k ? 'true':'false'); });
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.r); }); });
+  show('text');
+
+  /* Posters: small drawings of each demo */
+  var ink='#1A2433', blue='#245C96', bs='#E6EEF8', y='#E9B824', ys='#FDF3CC', l='#C9D2DE', w='#FFFFFF';
+  var P = {
+    gen:
+      '<rect width="320" height="180" fill="'+w+'"/>'+
+      '<rect x="0" y="0" width="320" height="180" fill="'+ys+'" opacity=".45"/>'+
+      '<g><rect x="34" y="40" width="70" height="92" rx="6" fill="'+w+'" stroke="'+l+'"/>'+
+      '<rect x="44" y="54" width="40" height="5" rx="2" fill="'+ink+'"/>'+
+      '<rect x="44" y="66" width="50" height="4" rx="2" fill="'+l+'"/><rect x="44" y="76" width="44" height="4" rx="2" fill="'+l+'"/><rect x="44" y="86" width="50" height="4" rx="2" fill="'+l+'"/><rect x="44" y="96" width="34" height="4" rx="2" fill="'+l+'"/>'+
+      '<text x="69" y="122" font-family="monospace" font-size="9" text-anchor="middle" fill="'+blue+'">FHIR spec</text></g>'+
+      '<path d="M114 86h34" stroke="'+ink+'" stroke-width="1.5" fill="none"/><path d="M144 81l6 5-6 5" stroke="'+ink+'" stroke-width="1.5" fill="none"/>'+
+      '<circle cx="174" cy="86" r="18" fill="'+y+'"/><circle cx="174" cy="86" r="7" fill="'+w+'"/>'+
+      '<path d="M198 86h28" stroke="'+ink+'" stroke-width="1.5" fill="none"/><path d="M222 81l6 5-6 5" stroke="'+ink+'" stroke-width="1.5" fill="none"/>'+
+      '<g fill="'+bs+'" stroke="'+blue+'"><rect x="238" y="50" width="56" height="20" rx="4"/><rect x="238" y="76" width="56" height="20" rx="4"/><rect x="238" y="102" width="56" height="20" rx="4"/></g>'+
+      '<g fill="'+blue+'"><circle cx="248" cy="60" r="2.5"/><circle cx="248" cy="86" r="2.5"/><circle cx="248" cy="112" r="2.5"/></g>'+
+      '<text x="266" y="140" font-family="monospace" font-size="9" text-anchor="middle" fill="'+blue+'">server</text>',
+    twin:
+      '<rect width="320" height="180" fill="'+w+'"/>'+
+      '<g stroke="'+l+'" stroke-width="1.2"><path d="M70 90L120 50M70 90L120 130M120 50L170 70M120 130L170 110M170 70L170 110M120 50L120 130"/></g>'+
+      '<circle cx="70" cy="90" r="14" fill="'+ink+'"/><circle cx="70" cy="85" r="4" fill="'+w+'"/><path d="M62 98a8 6 0 0 1 16 0" fill="'+w+'"/>'+
+      '<circle cx="120" cy="50" r="8" fill="'+bs+'" stroke="'+blue+'"/><circle cx="120" cy="130" r="8" fill="'+bs+'" stroke="'+blue+'"/><circle cx="170" cy="70" r="8" fill="'+ys+'" stroke="'+y+'"/><circle cx="170" cy="110" r="8" fill="'+bs+'" stroke="'+blue+'"/>'+
+      '<path d="M190 90h20" stroke="'+ink+'" stroke-width="1.5"/><path d="M206 85l6 5-6 5" stroke="'+ink+'" stroke-width="1.5" fill="none"/>'+
+      '<path d="M222 130H296M222 130V50" stroke="'+l+'" stroke-width="1" fill="none"/>'+
+      '<path d="M222 62 C245 64 255 80 268 96 S288 118 296 120" stroke="'+blue+'" stroke-width="2" fill="none"/>'+
+      '<path d="M222 62 C245 64 255 80 268 96 S288 118 296 120 V130 H222Z" fill="'+bs+'" opacity=".6"/>'+
+      '<text x="259" y="148" font-family="monospace" font-size="9" text-anchor="middle" fill="'+blue+'">risk over time</text>',
+    doctor:
+      '<rect width="320" height="180" fill="'+w+'"/>'+
+      '<rect x="40" y="28" width="240" height="124" rx="8" fill="'+w+'" stroke="'+l+'"/>'+
+      '<rect x="40" y="28" width="240" height="20" rx="8" fill="'+bs+'"/><rect x="40" y="40" width="240" height="8" fill="'+bs+'"/>'+
+      '<circle cx="52" cy="38" r="3" fill="'+blue+'"/><rect x="62" y="35" width="60" height="5" rx="2" fill="'+blue+'" opacity=".5"/>'+
+      '<circle cx="74" cy="80" r="14" fill="'+ys+'" stroke="'+y+'"/><rect x="58" y="102" width="32" height="4" rx="2" fill="'+ink+'"/><rect x="62" y="111" width="24" height="4" rx="2" fill="'+l+'"/>'+
+      '<g><rect x="112" y="66" width="150" height="8" rx="4" fill="#F1F3F6"/><rect x="112" y="66" width="110" height="8" rx="4" fill="'+blue+'"/>'+
+      '<rect x="112" y="88" width="150" height="8" rx="4" fill="#F1F3F6"/><rect x="112" y="88" width="62" height="8" rx="4" fill="'+y+'"/>'+
+      '<rect x="112" y="110" width="150" height="8" rx="4" fill="#F1F3F6"/><rect x="112" y="110" width="36" height="8" rx="4" fill="'+blue+'" opacity=".55"/></g>'+
+      '<text x="112" y="138" font-family="monospace" font-size="9" fill="'+blue+'">personal risk factors</text>',
+    pipeline:
+      '<rect width="320" height="180" fill="'+w+'"/>'+
+      '<rect x="0" y="120" width="320" height="60" fill="'+bs+'" opacity=".5"/>'+
+      '<g font-family="monospace" font-size="9" text-anchor="middle">'+
+      '<rect x="28" y="66" width="70" height="40" rx="8" fill="'+ys+'" stroke="'+y+'"/><text x="63" y="90" fill="'+ink+'">train</text>'+
+      '<rect x="125" y="66" width="70" height="40" rx="8" fill="'+w+'" stroke="'+blue+'"/><text x="160" y="90" fill="'+ink+'">validate</text>'+
+      '<rect x="222" y="66" width="70" height="40" rx="8" fill="'+blue+'"/><text x="257" y="90" fill="'+w+'">deploy</text></g>'+
+      '<g stroke="'+ink+'" stroke-width="1.5" fill="none"><path d="M100 86h21"/><path d="M117 81l6 5-6 5"/><path d="M197 86h21"/><path d="M214 81l6 5-6 5"/></g>'+
+      '<path d="M160 112v10" stroke="'+l+'"/><circle cx="160" cy="132" r="7" fill="'+w+'" stroke="#2E8B57"/><path d="M156.5 132l2.5 2.5 4.5-5" stroke="#2E8B57" stroke-width="1.5" fill="none"/>'
+  };
+  var playIcon = '<span class="play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z" fill="#FFFFFF"/></svg></span>';
+  document.querySelectorAll('[data-poster]').forEach(function(el){
+    el.innerHTML = '<svg viewBox="0 0 320 180" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">'+P[el.dataset.poster]+'</svg>'+playIcon;
+  });
+
+  /* Skill filter */
+  var fbtns = document.querySelectorAll('.filters button');
+  var groups = document.querySelectorAll('.skillgroup, .project');
+  fbtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.dataset.f;
+      fbtns.forEach(function(x){ x.setAttribute('aria-pressed', x===b ? 'true':'false'); });
+      groups.forEach(function(g){
+        var match = f==='all' || (' '+g.dataset.d+' ').indexOf(' '+f+' ')>-1;
+        g.classList.toggle('dim', !match);
+      });
+    });
+  });
+
+  /* Video player: plays the files in /videos with English subtitles */
+  var VIDEOS = {
+    patient:{part:'Part 1 of 4 · Digital twin', title:'From FHIR Data to Personal Risk: A Neuro-Symbolic Digital Twin', src:'twin-patient', yt:'WZJIJEj3QF0'},
+    doctor:{part:'Part 2 of 4 · Digital twin', title:"A Doctor's View of the Patient's Digital Twin", src:'twin-doctor', yt:'IryAcL0jFvY'},
+    admin:{part:'Part 3 of 4 · Digital twin', title:'Training, Validating, and Deploying the Digital Twin: The Admin Pipeline', src:'twin-admin', yt:'buODpHPGoLk'},
+    fhir:{part:'Part 4 of 4 · FHIR server generator', title:'From FHIR Spec to Running Server: Live Code Generation', src:'fhir-server', yt:'557Zxhe-aGw'}
+  };
+  var dlg = document.getElementById('player'), vid = document.getElementById('player-video');
+  function openVideo(key){
+    var v = VIDEOS[key]; if(!v) return;
+    document.getElementById('player-part').textContent = v.part;
+    document.getElementById('player-title').textContent = v.title;
+    document.getElementById('player-yt').href = 'https://youtu.be/' + v.yt;
+    vid.innerHTML = '<source src="videos/'+v.src+'.mp4" type="video/mp4"><track kind="subtitles" srclang="en" label="English" src="videos/'+v.src+'.en.vtt" default>';
+    vid.load();
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open','');
+    if (location.hash !== '#video-'+key) history.replaceState(null,'','#video-'+key);
+    var p = vid.play(); if (p && p.catch) p.catch(function(){});
+    /* Counts video opens as events when GoatCounter is installed (see README.md) */
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'video-'+key, title:v.title, event:true}); } catch(e){}
+  }
+  function closeVideo(){ if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function(){
+    vid.pause(); vid.innerHTML=''; vid.load();
+    if (location.hash.indexOf('#video-')===0) history.replaceState(null,'',location.pathname);
+  });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeVideo(); });
+  document.getElementById('player-close').addEventListener('click', closeVideo);
+  document.querySelectorAll('button.video').forEach(function(b){ b.addEventListener('click', function(){ openVideo(b.dataset.v); }); });
+  /* Direct links like sdragoff.github.io/#video-doctor open that video */
+  var m = location.hash.match(/^#video-(\w+)$/); if (m) openVideo(m[1]);
+
+  /* Copy email */
+  var cb = document.getElementById('copy-btn');
+  cb.addEventListener('click', function(){
+    var t = document.getElementById('email').textContent;
+    function sel(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('email')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); cb.textContent='Selected'; }
+    try{
+      navigator.clipboard.writeText(t).then(function(){ cb.textContent='Copied'; setTimeout(function(){cb.textContent='Copy';},1800); }, sel);
+    }catch(e){ sel(); }
+  });
+})();
+</script>
+</body>
+</html>

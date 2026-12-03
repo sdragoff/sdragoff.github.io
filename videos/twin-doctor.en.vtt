@@ -1,0 +1,825 @@
+WEBVTT
+
+0
+00:00:00.000 --> 00:00:03.000
+Now, let's switch sides.
+
+1
+00:00:02.986 --> 00:00:05.486
+You're the doctor
+
+2
+00:00:05.486 --> 00:00:05.986
+holding
+
+3
+00:00:05.972 --> 00:00:10.132
+that same patient's file.
+
+4
+00:00:08.959 --> 00:00:12.399
+This time, you can ask the system a
+
+5
+00:00:11.946 --> 00:00:14.946
+real clinical question:
+
+6
+00:00:14.932 --> 00:00:17.332
+if this patient had received a different valve,
+
+7
+00:00:17.919 --> 00:00:20.719
+How would their own risk actually change?
+
+8
+00:00:20.906 --> 00:00:23.906
+So far, we have only seen the
+
+9
+00:00:23.892 --> 00:00:26.892
+patient's own risk numbers and their own warning.
+
+10
+00:00:26.879 --> 00:00:29.879
+Now let's see the doctor's
+
+11
+00:00:29.866 --> 00:00:34.386
+full view, where both come together.
+
+12
+00:00:35.839 --> 00:00:38.839
+This is the first
+
+13
+00:00:38.826 --> 00:00:41.826
+thing a doctor sees:
+
+14
+00:00:41.812 --> 00:00:44.812
+every patient registered under their specialization.
+
+15
+00:00:47.786 --> 00:00:50.786
+This is the same patient we registered
+
+16
+00:00:50.772 --> 00:00:52.772
+in the last presentation.
+
+17
+00:00:53.759 --> 00:00:56.759
+The doctor receives the same warning as the patient,
+
+18
+00:00:56.746 --> 00:00:59.746
+and sees the same predicted
+
+19
+00:00:59.732 --> 00:01:02.612
+risks: chance of a second operation,
+
+20
+00:01:02.719 --> 00:01:05.719
+chance of a heart-failure hospital stay,
+
+21
+00:01:05.706 --> 00:01:08.706
+and chance of death.
+
+22
+00:01:08.692 --> 00:01:11.692
+These numbers are calculated for this one patient,
+
+23
+00:01:11.679 --> 00:01:14.679
+not copied from a
+
+24
+00:01:14.666 --> 00:01:17.506
+population average.
+
+25
+00:01:20.639 --> 00:01:23.079
+These tooltips,
+
+26
+00:01:23.626 --> 00:01:26.626
+and the numbers behind them, work exactly the same
+
+27
+00:01:26.612 --> 00:01:29.612
+way here as on the patient's
+
+28
+00:01:29.599 --> 00:01:31.719
+own dashboard in Presentation 1
+
+29
+00:01:32.586 --> 00:01:35.586
+- same numbers, same explanations, read from
+
+30
+00:01:35.572 --> 00:01:38.572
+the same prediction.
+
+31
+00:01:38.559 --> 00:01:41.559
+I already explained what each one means
+
+32
+00:01:41.546 --> 00:01:44.546
+there, in that presentation, so
+
+33
+00:01:44.532 --> 00:01:47.332
+I won't repeat it now.
+
+34
+00:01:53.492 --> 00:01:56.492
+This is the same warning the patient already saw
+
+35
+00:01:56.479 --> 00:01:59.439
+on their own dashboard:
+
+36
+00:01:59.466 --> 00:02:02.466
+prosthesis-patient mismatch, flagged
+
+37
+00:02:02.452 --> 00:02:04.172
+HIGH severity.
+
+38
+00:02:05.439 --> 00:02:08.439
+The doctor sees it here too, with the same
+
+39
+00:02:08.426 --> 00:02:11.386
+Acknowledge button, but with extended
+
+40
+00:02:11.412 --> 00:02:14.332
+explanation of the threshold value based on
+
+41
+00:02:14.399 --> 00:02:16.759
+Dr. Dismorr's studies.
+
+42
+00:02:20.372 --> 00:02:23.372
+Not every
+
+43
+00:02:23.359 --> 00:02:26.359
+doctor knows by heart the exact clinical
+
+44
+00:02:26.346 --> 00:02:28.546
+rule or threshold behind a given warning.
+
+45
+00:02:29.332 --> 00:02:32.132
+So each warning card offers
+
+46
+00:02:32.319 --> 00:02:35.199
+a chat assistant, based on the same
+
+47
+00:02:35.306 --> 00:02:38.666
+dissertation this whole model
+
+48
+00:02:38.292 --> 00:02:39.292
+is built on.
+
+49
+00:02:41.279 --> 00:02:43.479
+It's a generative RAG system:
+
+50
+00:02:44.266 --> 00:02:47.266
+it was created from Dr. Dismorr's
+
+51
+00:02:47.252 --> 00:02:50.092
+dissertation, and generates a
+
+52
+00:02:50.239 --> 00:02:53.119
+plain-language answer, instead of guessing.
+
+53
+00:02:56.212 --> 00:02:59.212
+There's a set of predefined questions the doctor
+
+54
+00:02:59.199 --> 00:03:00.479
+can ask the RAG,
+
+55
+00:03:02.186 --> 00:03:04.186
+matched to this specific
+
+56
+00:03:05.172 --> 00:03:08.172
+warning.
+
+57
+00:03:08.159 --> 00:03:10.159
+I can also
+
+58
+00:03:11.146 --> 00:03:13.146
+type my own question
+
+59
+00:03:14.132 --> 00:03:16.132
+if I want something
+
+60
+00:03:17.119 --> 00:03:21.759
+more specific.
+
+61
+00:03:23.092 --> 00:03:26.092
+That answer comes straight from the
+
+62
+00:03:26.079 --> 00:03:28.999
+dissertation text, not from the neural network.
+
+63
+00:03:29.066 --> 00:03:32.066
+It's here so a doctor
+
+64
+00:03:32.052 --> 00:03:35.092
+unfamiliar with this specific rule can get an answer right away,
+
+65
+00:03:35.039 --> 00:03:38.039
+without leaving the patient's chart
+
+66
+00:03:38.026 --> 00:03:42.586
+to go look up the paper.
+
+67
+00:03:41.012 --> 00:03:44.012
+Now, let's take a look
+
+68
+00:03:43.999 --> 00:03:46.999
+on this panel.
+
+69
+00:03:46.986 --> 00:03:49.986
+This tool answers a real question:
+
+70
+00:03:49.972 --> 00:03:52.972
+what would change for this patient if we had made a
+
+71
+00:03:52.959 --> 00:03:55.959
+different
+
+72
+00:03:55.946 --> 00:03:58.486
+choice?
+
+73
+00:03:58.932 --> 00:04:01.932
+Each row picks one outcome —
+
+74
+00:04:01.919 --> 00:04:04.919
+Reintervention,
+
+75
+00:04:04.906 --> 00:04:07.666
+Heart Failure, or Mortality -
+
+76
+00:04:07.892 --> 00:04:10.892
+and shows how much that
+
+77
+00:04:10.879 --> 00:04:14.319
+risk would change, plus a confidence label:
+
+78
+00:04:13.866 --> 00:04:16.866
+Strong,
+
+79
+00:04:16.852 --> 00:04:19.852
+Medium,
+
+80
+00:04:22.826 --> 00:04:25.766
+Strong
+
+81
+00:04:25.812 --> 00:04:28.812
+or Not Validated.
+
+82
+00:04:28.799 --> 00:04:31.679
+This label is not a guess. It comes from
+
+83
+00:04:31.786 --> 00:04:34.786
+a validation step called Simulate.
+
+84
+00:04:34.772 --> 00:04:37.772
+I'll show you Simulate
+
+85
+00:04:37.759 --> 00:04:40.559
+from the admin side, in Presentation 3.
+
+86
+00:04:40.746 --> 00:04:43.746
+An admin runs each scenario
+
+87
+00:04:43.732 --> 00:04:46.732
+across a large simulated group of patients.
+
+88
+00:04:46.719 --> 00:04:49.719
+Only a scenario
+
+89
+00:04:49.706 --> 00:04:52.706
+that turns out to be statistically real in that test
+
+90
+00:04:52.692 --> 00:04:55.692
+earns a real confidence
+
+91
+00:04:55.679 --> 00:04:58.679
+label.
+
+92
+00:04:58.666 --> 00:05:03.226
+If a scenario hasn't been through that check yet,
+
+93
+00:05:01.652 --> 00:05:04.652
+it's marked "Not Yet
+
+94
+00:05:04.639 --> 00:05:06.639
+Validated."
+
+95
+00:05:07.626 --> 00:05:10.566
+I think that is more
+
+96
+00:05:10.612 --> 00:05:13.612
+honest than a number that only shows
+
+97
+00:05:13.599 --> 00:05:14.439
+something.
+
+98
+00:05:22.559 --> 00:05:25.559
+In real life
+
+99
+00:05:25.546 --> 00:05:28.426
+a patient's heart function can improve
+
+100
+00:05:28.532 --> 00:05:30.532
+after treatment.
+
+101
+00:05:31.519 --> 00:05:34.019
+Do you remember, in the
+
+102
+00:05:34.506 --> 00:05:37.506
+patient's presentation, I set
+
+103
+00:05:37.492 --> 00:05:39.492
+this value to 35%?
+
+104
+00:05:40.479 --> 00:05:43.439
+I'm going to record and improve
+
+105
+00:05:43.466 --> 00:05:46.466
+LVEF reading for this patient now,
+
+106
+00:05:46.452 --> 00:05:49.452
+and show what happens.
+
+107
+00:05:55.412 --> 00:05:57.412
+As soon as I submit this change,
+
+108
+00:05:58.399 --> 00:06:01.399
+the system rebuilds
+
+109
+00:06:01.386 --> 00:06:04.386
+this patient's
+
+110
+00:06:04.372 --> 00:06:07.372
+prediction right away.
+
+111
+00:06:07.359 --> 00:06:10.359
+It also sends a live update to the
+
+112
+00:06:10.346 --> 00:06:14.826
+patient's own dashboard,
+
+113
+00:06:13.332 --> 00:06:16.332
+in the case they're looking at it right now.
+
+114
+00:06:28.266 --> 00:06:29.106
+Okay.
+
+115
+00:06:43.199 --> 00:06:46.199
+You can see that heart-failure
+
+116
+00:06:46.186 --> 00:06:48.466
+risk
+
+117
+00:06:49.172 --> 00:06:52.172
+is going down, together with
+
+118
+00:06:52.159 --> 00:06:55.159
+Reintervention risk.
+
+119
+00:06:55.146 --> 00:06:57.646
+That is not a random change.
+
+120
+00:06:58.132 --> 00:07:01.132
+Low LVEF is a
+
+121
+00:07:01.119 --> 00:07:04.119
+known,
+
+122
+00:07:04.106 --> 00:07:07.106
+published risk factor for heart failure
+
+123
+00:07:07.092 --> 00:07:10.092
+in this patient population,
+
+124
+00:07:10.079 --> 00:07:13.079
+so improving it
+
+125
+00:07:13.066 --> 00:07:15.666
+should lower that specific risk
+
+126
+00:07:16.052 --> 00:07:19.052
+- and it does, actually.
+
+127
+00:07:22.026 --> 00:07:24.026
+The same change
+
+128
+00:07:25.012 --> 00:07:27.012
+just reached
+
+129
+00:07:27.999 --> 00:07:30.999
+this patient's own dashboard too.
+
+130
+00:07:33.972 --> 00:07:36.972
+I didn't have to notify them,
+
+131
+00:07:36.959 --> 00:07:38.959
+and
+
+132
+00:07:39.946 --> 00:07:42.946
+they didn't have to ask something.
+
+133
+00:07:42.932 --> 00:07:45.772
+That's the real
+
+134
+00:07:45.919 --> 00:07:47.919
+idea behind a "digital twin":
+
+135
+00:07:48.906 --> 00:07:51.906
+one live picture of the patient, shared by
+
+136
+00:07:51.892 --> 00:07:53.892
+the doctor and the patient
+
+137
+00:07:54.879 --> 00:07:57.879
+at once. Not two separate copies
+
+138
+00:07:57.866 --> 00:07:59.166
+that could drift apart.
+
+139
+00:08:06.826 --> 00:08:09.826
+Let's submit a couple of measures 35 to
+
+140
+00:08:09.812 --> 00:08:12.812
+65 and back to 35
+
+141
+00:08:12.799 --> 00:08:15.799
+for this patient to see the
+
+142
+00:08:15.786 --> 00:08:17.306
+predicted risks dynamic.
+
+143
+00:08:51.626 --> 00:08:54.626
+Okay.
+
+144
+00:08:54.612 --> 00:08:57.612
+I don't know what
+
+145
+00:08:57.599 --> 00:09:01.999
+it wasn't recalculated but let's try...
+
+146
+00:09:09.546 --> 00:09:12.546
+Okay.
+
+147
+00:09:12.532 --> 00:09:15.532
+We need some time to
+
+148
+00:09:15.519 --> 00:09:18.399
+persist the value in the FHIR server
+
+149
+00:09:18.506 --> 00:09:23.186
+then fetch that value and
+
+150
+00:09:21.492 --> 00:09:23.492
+recalculate
+
+151
+00:09:24.479 --> 00:09:27.399
+the prediction
+
+152
+00:09:27.466 --> 00:09:29.466
+by the fetched values, so
+
+153
+00:09:30.452 --> 00:09:33.332
+it takes some time.
+
+154
+00:09:33.439 --> 00:09:35.439
+Here...
+
+155
+00:09:36.426 --> 00:09:39.306
+You may notice the
+
+156
+00:09:39.412 --> 00:09:42.212
+reoperation risk shifts
+
+157
+00:09:42.399 --> 00:09:45.399
+together with heart failure
+
+158
+00:09:45.386 --> 00:09:48.386
+even though it shouldn't actually.
+
+159
+00:09:48.372 --> 00:09:51.372
+Reoperation risk
+
+160
+00:09:51.359 --> 00:09:53.879
+in this model
+
+161
+00:09:54.346 --> 00:09:57.346
+depends on things like
+
+162
+00:09:57.332 --> 00:10:01.892
+valve model,
+
+163
+00:10:00.319 --> 00:10:02.319
+valve brand,
+
+164
+00:10:03.306 --> 00:10:06.186
+and prosthesis size,
+
+165
+00:10:06.292 --> 00:10:09.292
+not on heart pumping strength,
+
+166
+00:10:09.279 --> 00:10:11.279
+and
+
+167
+00:10:12.266 --> 00:10:13.266
+Mortality
+
+168
+00:10:15.252 --> 00:10:18.332
+has no real link to LVEF
+
+169
+00:10:18.239 --> 00:10:21.239
+either, and normally stays
+
+170
+00:10:21.226 --> 00:10:24.226
+fixed.
+
+171
+00:10:24.212 --> 00:10:27.212
+Remember the multi-task learning
+
+172
+00:10:27.199 --> 00:10:30.199
+I mentioned in the patient's presentation?
+
+173
+00:10:30.186 --> 00:10:33.186
+Reoperation and mortality
+
+174
+00:10:33.172 --> 00:10:36.172
+come from that same shared
+
+175
+00:10:36.159 --> 00:10:39.159
+neural network
+
+176
+00:10:39.146 --> 00:10:41.146
+as Heart Failure,
+
+177
+00:10:42.132 --> 00:10:45.132
+so a change in
+
+178
+00:10:45.119 --> 00:10:48.119
+one input can leak a small effect
+
+179
+00:10:48.106 --> 00:10:51.106
+into the other
+
+180
+00:10:51.092 --> 00:10:53.092
+output and
+
+181
+00:10:54.079 --> 00:10:57.079
+I think that is not a bug,
+
+182
+00:10:57.066 --> 00:10:59.866
+just how a multi-task
+
+183
+00:11:00.052 --> 00:11:02.572
+network works.
+
+184
+00:11:03.039 --> 00:11:05.039
+Heart Failure here is
+
+185
+00:11:06.026 --> 00:11:08.826
+the one number
+
+186
+00:11:09.012 --> 00:11:12.012
+here with a real,
+
+187
+00:11:11.999 --> 00:11:14.999
+direct connection
+
+188
+00:11:14.986 --> 00:11:17.986
+to LVEF,
+
+189
+00:11:17.972 --> 00:11:20.972
+so that's the change
+
+190
+00:11:20.959 --> 00:11:21.459
+to trust.
+
+191
+00:11:23.946 --> 00:11:25.946
+So...
+
+192
+00:11:26.932 --> 00:11:29.772
+You've now seen
+
+193
+00:11:29.919 --> 00:11:34.319
+both sides: the patient's own dashboard,
+
+194
+00:11:32.906 --> 00:11:35.906
+and the doctor's fuller view with What-If reasoning
+
+195
+00:11:35.892 --> 00:11:40.412
+and live updates between
+
+196
+00:11:38.879 --> 00:11:40.879
+patient and doctor.
+
+197
+00:11:41.866 --> 00:11:44.866
+You've probably noticed I
+
+198
+00:11:44.852 --> 00:11:47.652
+keep mentioning things like
+
+199
+00:11:47.839 --> 00:11:50.759
+"the model behind this" and "the
+
+200
+00:11:50.826 --> 00:11:53.866
+Simulate step" without showing
+
+201
+00:11:53.812 --> 00:11:56.812
+them yet.
+
+202
+00:11:56.799 --> 00:11:59.799
+Next, let's open the admin panel, and see exactly how
+
+203
+00:11:59.786 --> 00:12:04.346
+this model gets trained, checked,
+
+204
+00:12:02.772 --> 00:12:04.772
+and deployed.
+
+205
+00:12:05.759 --> 00:12:06.759
+Thank you.

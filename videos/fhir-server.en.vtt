@@ -1,0 +1,377 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:11.000
+This is the last presentation in this series. Everything so far showed the finished product. The patient, the doctor, the admin panel.
+
+2
+00:00:11.000 --> 00:00:28.000
+This one shows the engineering underneath all of it. It's for people who already know FHIR or Fast Healthcare Interoperability Resources and its specifications.
+
+3
+00:00:28.000 --> 00:00:39.000
+In summer 2025, I completed the Fast FHIR Code Generator project after working on it in my spare time for three years.
+
+4
+00:00:39.000 --> 00:00:46.000
+This project downloads a FHIR specification and builds a production-ready FHIR server from it.
+
+5
+00:00:46.000 --> 00:01:01.000
+It supports FHIR versions R5, R4B, R4, and switching versions is just a config change, not a code rewrite.
+
+6
+00:01:01.000 --> 00:01:14.000
+And this presentation is technical with Java code, so it may not be very engaging for non-technical audience.
+
+7
+00:01:14.000 --> 00:01:24.000
+Feel free to stop here if the product story was what you came for.
+
+8
+00:01:24.000 --> 00:01:29.000
+The generator can create three types of projects.
+
+9
+00:01:29.000 --> 00:01:38.000
+Fast-fhir-resources is a library with all resource classes from the downloaded FHIR specification.
+
+10
+00:01:38.000 --> 00:01:53.000
+Fast-fhir-service is a lightweight Oracle Helidon-based service for create, read, and search operations.
+
+11
+00:01:53.000 --> 00:02:06.000
+And fast-fhir-client is a Java client generated from the OpenAPI specification that fast-fhir-service exposes.
+
+12
+00:02:06.000 --> 00:02:22.000
+Let's generate the resources, the service, and the client.
+
+13
+00:02:22.000 --> 00:02:26.000
+I'm not going to open code that already exists.
+
+14
+00:02:26.000 --> 00:02:32.000
+I'm going to generate it right now from nothing in front of you.
+
+15
+00:02:32.000 --> 00:02:39.000
+And the first command generates the FHIR resource library.
+
+16
+00:02:56.000 --> 00:03:11.000
+This folder contains the specification files downloaded for code generator.
+
+17
+00:03:11.000 --> 00:03:37.000
+The second command generates a full clinical service for the FusionClinical module.
+
+18
+00:03:37.000 --> 00:03:41.000
+Here's the configuration for FusionClinical Module.
+
+19
+00:03:50.000 --> 00:03:55.000
+And it is configured to support following resources.
+
+20
+00:03:55.000 --> 00:04:00.000
+Patient, procedure, observation, etc.
+
+21
+00:04:00.000 --> 00:04:21.000
+Let's run.
+
+22
+00:04:21.000 --> 00:04:28.000
+So, both commands right into a generated folder next to this project.
+
+23
+00:04:28.000 --> 00:04:42.000
+As you can see, there are three projects generated here a couple of minutes ago.
+
+24
+00:04:49.000 --> 00:04:55.000
+So, let's open each of them.
+
+25
+00:05:09.000 --> 00:05:37.560
+Every generated class carries the Generated annotation
+
+26
+00:05:37.560 --> 00:05:42.520
+with exact date and time it was created.
+
+27
+00:05:42.520 --> 00:05:49.800
+Look at this timestamp. It matches the time I ran the command a moment ago.
+
+28
+00:05:49.800 --> 00:05:59.400
+This is not old code I prepared earlier. It was created live, just now.
+
+29
+00:06:07.560 --> 00:06:34.520
+So, here, the IDEA doesn't...
+
+30
+00:06:34.520 --> 00:06:49.880
+I think these issues can be eliminated after I build the whole project.
+
+31
+00:06:49.880 --> 00:07:03.560
+Let's take a look on the same generated annotation here.
+
+32
+00:07:03.560 --> 00:07:07.560
+Also parameters.
+
+33
+00:07:44.360 --> 00:07:47.320
+This specification contains
+
+34
+00:07:47.320 --> 00:07:52.440
+search parameters.
+
+35
+00:07:54.760 --> 00:07:56.520
+Let's take the first one.
+
+36
+00:07:58.120 --> 00:08:09.320
+And as you can see, this ObservationSearchParameters contains all those search parameters.
+
+37
+00:08:09.320 --> 00:08:35.160
+So, let me build the project first to get rid of those IDEA errors.
+
+38
+00:08:35.160 --> 00:08:47.640
+I will use a special script for this purpose.
+
+39
+00:08:50.920 --> 00:08:55.240
+This script does four things.
+
+40
+00:08:55.240 --> 00:09:14.600
+It builds a FHIR service, starts it in Docker, waits until the server is healthy, and then generates the Java client library from the service own OpenAPI specification.
+
+41
+00:09:14.600 --> 00:09:22.600
+And the client is what the rest of my project uses to talk to this server.
+
+42
+00:09:34.600 --> 00:09:54.360
+So, both server and client were built successfully.
+
+43
+00:09:54.360 --> 00:10:04.600
+Let's get back to our project, and let's try to refresh.
+
+44
+00:10:13.560 --> 00:10:18.680
+Looks like it doesn't work.
+
+45
+00:10:18.680 --> 00:10:27.000
+Let me close and open this project from scratch.
+
+46
+00:11:11.000 --> 00:11:27.000
+Okay, now it's better. As you may see, this is the same project generated a couple of minutes ago.
+
+47
+00:11:27.000 --> 00:11:33.000
+I just reopened it after it was built from the console.
+
+48
+00:11:33.000 --> 00:12:02.000
+And let's run through the generated components here, and this is the FireSearchController, and it exposes search, where is this, observation, search endpoints here.
+
+49
+00:12:02.000 --> 00:12:13.000
+As I already mentioned, this is the collection of all search parameters from this specification.
+
+50
+00:12:13.000 --> 00:12:20.000
+As-member, it's here.
+
+51
+00:12:20.000 --> 00:12:42.000
+So, when we have observation, let's say, a FireResource observation, we don't need to persist all fields from that resource for searching.
+
+52
+00:12:42.000 --> 00:12:52.000
+We need to persist only fields responsible for searching.
+
+53
+00:12:52.000 --> 00:13:02.000
+And repository domain ObservationIdx.
+
+54
+00:13:02.000 --> 00:13:04.000
+This is the observation index.
+
+55
+00:13:04.000 --> 00:13:24.000
+And this is the observation entity, which stores all fields we need for searching by these search parameters.
+
+56
+00:13:24.000 --> 00:13:43.000
+To convert FireResource to its index, I generated following a Mapstruct provider.
+
+57
+00:13:43.000 --> 00:13:50.000
+As you can see, the date is coincide with the generation date.
+
+58
+00:13:50.000 --> 00:13:56.000
+Observation mapper.
+
+59
+00:13:56.000 --> 00:14:08.000
+So, this mapper converts observation FireResource to observation entity.
+
+60
+00:14:08.000 --> 00:14:24.000
+And as you may know, different laboratories can provide different units of measurement for observation.
+
+61
+00:14:24.000 --> 00:14:38.000
+It can be, some values can be measured in centimeters, some values can be measured in millimeters for other laboratories.
+
+62
+00:14:38.000 --> 00:14:52.000
+But in order to match them during search, they need to be adjusted to the same unit of measurement.
+
+63
+00:14:52.000 --> 00:14:55.000
+And this is done here.
+
+64
+00:14:55.000 --> 00:15:01.000
+And I'm using a UcumConverter for this purpose.
+
+65
+00:15:01.000 --> 00:15:12.000
+Also, as you may see, this ObservationIdx is mapped onto the following database table.
+
+66
+00:15:12.000 --> 00:15:21.000
+Let's open the changelog for this server.
+
+67
+00:15:21.000 --> 00:15:28.000
+Here, this is the changelog that supports Postgres SQL database.
+
+68
+00:15:28.000 --> 00:15:38.000
+And the solution also can be generated for Oracle database.
+
+69
+00:15:38.000 --> 00:15:43.000
+I just need to change the configuration.
+
+70
+00:15:43.000 --> 00:15:55.000
+As you may see, this file was generated a moment ago together with all classes.
+
+71
+00:15:55.000 --> 00:15:58.000
+And let's take a look on this table.
+
+72
+00:15:58.000 --> 00:16:23.000
+Here, and also, this changelog creates a change set for foreign keys for search
+
+73
+00:16:23.000 --> 00:16:28.000
+by search parameters.
+
+74
+00:16:28.000 --> 00:16:38.000
+Okay, I already built this project.
+
+75
+00:16:38.000 --> 00:16:44.000
+And let's take a look on OpenAPI specification for it.
+
+76
+00:16:59.000 --> 00:17:04.000
+Here, observation search.
+
+77
+00:17:04.000 --> 00:17:15.000
+All search parameters starting with based-on.
+
+78
+00:17:15.000 --> 00:17:25.000
+So, let's upload something to the server.
+
+79
+00:17:25.000 --> 00:17:29.000
+I have prepared this JSON file.
+
+80
+00:17:29.000 --> 00:17:35.000
+And this bundle contains aortic valve surgery patients.
+
+81
+00:17:35.000 --> 00:17:46.000
+The exact same kind of data you already saw powering the patient and doctor views earlier in this series.
+
+82
+00:17:46.000 --> 00:17:55.000
+The resourceType here is bundle with type transaction.
+
+83
+00:17:55.000 --> 00:18:01.000
+That means server must process it as one atomic commit.
+
+84
+00:18:01.000 --> 00:18:05.000
+All or nothing.
+
+85
+00:18:05.000 --> 00:18:22.000
+Let's run this command to save this bundle.
+
+86
+00:18:22.000 --> 00:18:35.000
+Here, this is the result of post request to save our bundle.
+
+87
+00:18:35.000 --> 00:18:44.000
+And the bundle has 25 patients in it.
+
+88
+00:18:44.000 --> 00:18:50.000
+Let's search by gender and combine it with birth date.
+
+89
+00:18:50.000 --> 00:19:12.000
+Here, the search result by gender, female and birth date.
+
+90
+00:19:12.000 --> 00:19:37.000
+Let's change our date to this one and search result is empty.
+
+91
+00:19:37.000 --> 00:19:42.000
+There are no patients with this particular birth date present.
+
+92
+00:19:42.000 --> 00:19:51.000
+This is all I wanted to tell about the generated FHIR server.
+
+93
+00:19:51.000 --> 00:19:56.000
+Which is used in fast-fhir-fusion project.
+
+94
+00:19:56.000 --> 00:19:58.000
+Thank you.
